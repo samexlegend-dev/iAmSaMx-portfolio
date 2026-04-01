@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iAmSaMx | SYSTEM BREACHED</title>
+
+<style>
+/* ===== Body & Fonts ===== */
+body {
+    margin: 0;
+    background: black;
+    color: #00ff00;
+    font-family: "Courier New", monospace;
+    overflow: hidden;
+}
+
+/* ===== Matrix Canvas ===== */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* ===== Loading Screen ===== */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #00ff00;
+    font-size: 2em;
+    z-index: 10;
+}
+
+#loading span {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,50%,100%{opacity:1}
+    25%,75%{opacity:0}
+}
+
+/* ===== Content ===== */
+.container {
+    padding: 40px;
+    display: none;
+}
+
+.glitch {
+    font-size: 50px;
+    animation: glitch 1s infinite;
+}
+
+@keyframes glitch {
+    0% { text-shadow: 2px 2px red; }
+    25% { text-shadow: -2px -2px blue; }
+    50% { text-shadow: 2px -2px green; }
+    75% { text-shadow: -2px 2px purple; }
+    100% { text-shadow: 2px 2px red; }
+}
+
+.box {
+    border: 1px solid #00ff00;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.cursor::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+a {
+    color: #00ff00;
+    text-decoration: none;
+}
+
+a:hover {
+    text-shadow: 0 0 10px #00ff00;
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading">
+    ACCESS GRANTED<span></span>
+</div>
+
+<!-- Matrix Background -->
+<canvas id="matrix"></canvas>
+
+<!-- Main Content -->
+<div class="container">
+    <h1 class="glitch">iAmSaMx</h1>
+    <p id="typing" class="cursor"></p>
+
+    <div class="box">
+        <h2>> About Me</h2>
+        <p>I don’t follow paths, I secure them.<br>Network student turning Cyber Security Specialist.</p>
+    </div>
+
+    <div class="box">
+        <h2>> Skills</h2>
+        <p>Networking | Kali Linux | Nmap | Wireshark | Pentesting</p>
+    </div>
+
+    <div class="box">
+        <h2>> Projects</h2>
+        <p>Penetration Testing Lab | Packet Tracer Networks | Vulnerability Scans</p>
+    </div>
+
+    <div class="box">
+        <h2>> Contact</h2>
+        <p>
+            GitHub: <a href="#">your-github-link</a><br>
+            LinkedIn: <a href="#">your-linkedin-link</a>
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>> System Logs</h2>
+        <p id="fake-commands"></p>
+    </div>
+</div>
+
+<script>
+// ===== Loading Screen =====
+setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.querySelector('.container').style.display = 'block';
+}, 3000); // 3s loading
+
+// ===== Matrix Effect =====
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+let letters = "01";
+letters = letters.split("");
+let fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = [];
+for (let x = 0; x < columns; x++) drops[x] = 1;
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#0f0";
+    ctx.font = fontSize + "px monospace";
+    for (let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if(drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    }
+}
+setInterval(drawMatrix, 33);
+
+// ===== Typing Effect =====
+const typingText = ">> Accessing system...\n>> Breach detected...\n>> Welcome Sameh...";
+let i = 0;
+function typing() {
+    if(i < typingText.length){
+        document.getElementById("typing").innerHTML += typingText.charAt(i);
+        i++;
+        setTimeout(typing, 50);
+    }
+}
+typing();
+
+// ===== Fake Terminal Commands =====
+const commands = [
+    "nmap scan 192.168.1.1 ... done",
+    "ping 192.168.1.1 ... success",
+    "exploit launched ... vulnerability found",
+    "sudo access granted ...",
+    "system breach confirmed ...",
+    "loading payload ...",
+    "connection established ...",
+    "encryption bypassed ...",
+];
+
+let cmdIndex = 0;
+function fakeCommands() {
+    const cmdEl = document.getElementById("fake-commands");
+    cmdEl.innerHTML += commands[cmdIndex] + "<br>";
+    cmdIndex = (cmdIndex + 1) % commands.length;
+}
+setInterval(fakeCommands, 1500);
+</script>
+
+</body>
+</html>
